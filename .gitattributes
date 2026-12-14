@@ -1,0 +1,5 @@
+# Mesmo fim de linha no Windows, Mac e Linux
+* text=auto eol=lf
+
+# Dados originais: o Git não altera nada
+/data/raw/** -text

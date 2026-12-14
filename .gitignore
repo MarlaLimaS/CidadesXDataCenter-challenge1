@@ -1,0 +1,17 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados intermediários, gerados pelos notebooks (data/raw/ é versionada)
+/data/interim/*
+!/data/interim/.gitkeep
+
+# Sistema e credenciais
+.DS_Store
+.env

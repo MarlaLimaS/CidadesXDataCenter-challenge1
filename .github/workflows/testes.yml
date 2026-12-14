@@ -1,0 +1,22 @@
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Instalar o ambiente
+        run: uv sync --locked
+      - name: Verificar formatação, erros e tamanho dos arquivos
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+      - name: Rodar os testes
+        run: uv run pytest

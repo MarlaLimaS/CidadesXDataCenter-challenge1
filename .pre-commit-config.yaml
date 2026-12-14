@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        name: arquivos de até 50 MB
+        args: [--maxkb=51200, --enforce-all]
+
+  # O ruff usa a versão fixada no uv.lock
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff (erros)
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi, jupyter]
+      - id: ruff-format
+        name: ruff (formatação)
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi, jupyter]
