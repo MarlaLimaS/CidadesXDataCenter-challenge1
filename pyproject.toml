@@ -1,0 +1,31 @@
+[project]
+name = "cidades-x-datacenter"
+version = "0.1.0"
+description = "Capacidade hídrica das cidades para a instalação de datacenters"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "jupyter",
+    "matplotlib",
+    "openpyxl",
+    "pandas",
+    "requests",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Permite manter nos notebooks imports que ainda não foram usados
+"notebooks/*.ipynb" = ["F401"]
